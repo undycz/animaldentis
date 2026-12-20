@@ -77,6 +77,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <header>
     <h1>Zvířecí zubař</h1>
     <div id="stickers" aria-label="Vyléčená zvířátka"></div>
+    <button id="fs" aria-label="Celá obrazovka"></button>
     <button id="snd" aria-label="Zvuk zapnout nebo vypnout"></button>
   </header>
   <div id="say" aria-live="polite"><div class="ic"></div><div class="tx">Vítej v ordinaci!</div></div>
@@ -113,7 +114,13 @@ const ANIMALS=[
  {id:'krokodyl',name:'Krokodýl',c:'#62b35c',d:'#3f8a3b',l:'#b8e0a0',type:'croc'},
  {id:'lev',name:'Lev',c:'#f0b55a',d:'#b8682a',l:'#fbdca6',type:'lion'},
  {id:'medved',name:'Medvěd',c:'#a8764d',d:'#6e4a2e',l:'#d8b48e',type:'bear'},
- {id:'prasatko',name:'Prasátko',c:'#f7a8bd',d:'#d9718e',l:'#ffd3df',type:'pig'}
+ {id:'prasatko',name:'Prasátko',c:'#f7a8bd',d:'#d9718e',l:'#ffd3df',type:'pig'},
+ {id:'slon',name:'Slon',c:'#a9b4c2',d:'#76808f',l:'#d6dde6',type:'elephant'},
+ {id:'opice',name:'Opice',c:'#9a6640',d:'#6a4126',l:'#f2cfa4',type:'monkey'},
+ {id:'tygr',name:'Tygr',c:'#f59a3a',d:'#2a1d14',l:'#fff3e2',type:'tiger'},
+ {id:'panda',name:'Panda',c:'#f4f3ee',d:'#2b2b2e',l:'#ffffff',type:'panda'},
+ {id:'pejsek',name:'Pejsek',c:'#e2b680',d:'#8a5a32',l:'#fbe8cc',type:'dog'},
+ {id:'kocka',name:'Kočka',c:'#b9b4c4',d:'#6f6880',l:'#ece9f2',type:'cat'}
 ];
 const TOOLS=[
  {id:'zrcatko',name:'Zrcátko',hold:.9,loop:null},
@@ -172,6 +179,12 @@ function head(a,mood){
   case 'croc': return `<ellipse cx="25" cy="8" rx="88" ry="34" fill="${c}"/><circle cx="-18" cy="-24" r="18" fill="${c}"/><circle cx="16" cy="-24" r="18" fill="${c}"/><circle cx="100" cy="-6" r="4" fill="${d}"/><circle cx="88" cy="-8" r="4" fill="${d}"/>${eyes(17,-26,11,mood).replace(/cx="(-?[\d.]+)"/g,(m,v)=>`cx="${+v-1}"`)}<path d="M-50 16L106 16" stroke="${d}" stroke-width="4" stroke-linecap="round"/><path d="M0 16l6 8l6 -8l6 8l6 -8l6 8l6 -8l6 8l6 -8l6 8l6 -8" fill="#fff"/>${mood==='sad'?'<path d="M-2 -4q-5 9 0 12q5 -3 0 -12z" fill="#5ab8ff"/>':''}`;
   case 'lion': return `${Array.from({length:14},(_,i)=>{const t=i/14*Math.PI*2;return `<circle cx="${Math.cos(t)*62}" cy="${Math.sin(t)*62}" r="26" fill="${d}"/>`}).join('')}<circle cx="-40" cy="-40" r="15" fill="${c}"/><circle cx="40" cy="-40" r="15" fill="${c}"/><circle cx="0" cy="0" r="56" fill="${c}"/><ellipse cx="0" cy="26" rx="28" ry="20" fill="${l}"/><path d="M-10 12h20l-10 10z" fill="#6a3b22"/>${blush(36,14,10)}${eyes(22,-12,11,mood)}${mouth(34,13,mood)}`;
   case 'bear': return `<circle cx="-42" cy="-44" r="19" fill="${c}"/><circle cx="42" cy="-44" r="19" fill="${c}"/><circle cx="-42" cy="-44" r="9" fill="${l}"/><circle cx="42" cy="-44" r="9" fill="${l}"/><circle cx="0" cy="0" r="58" fill="${c}"/><ellipse cx="0" cy="24" rx="32" ry="24" fill="${l}"/><ellipse cx="0" cy="12" rx="11" ry="8" fill="#2a1d14"/>${blush(38,10,10)}${eyes(23,-14,11,mood)}${mouth(32,14,mood)}`;
+  case 'elephant': return `<ellipse cx="-62" cy="-2" rx="40" ry="54" fill="${d}"/><ellipse cx="62" cy="-2" rx="40" ry="54" fill="${d}"/><ellipse cx="-62" cy="0" rx="26" ry="38" fill="#e8b4c4"/><ellipse cx="62" cy="0" rx="26" ry="38" fill="#e8b4c4"/><circle cx="0" cy="-4" r="56" fill="${c}"/>${blush(36,16,10)}${eyes(22,-16,10,mood)}${mouth(36,20,mood)}<path d="M0 4Q-4 50 6 74Q14 90 26 80" stroke="${c}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M-6 30h12M-5 44h12M-2 58h12" stroke="${d}" stroke-width="2.5" stroke-linecap="round"/>`;
+  case 'monkey': return `<circle cx="-58" cy="-2" r="20" fill="${c}"/><circle cx="58" cy="-2" r="20" fill="${c}"/><circle cx="-58" cy="-2" r="11" fill="${l}"/><circle cx="58" cy="-2" r="11" fill="${l}"/><circle cx="0" cy="0" r="56" fill="${c}"/><circle cx="-18" cy="-12" r="22" fill="${l}"/><circle cx="18" cy="-12" r="22" fill="${l}"/><ellipse cx="0" cy="22" rx="36" ry="26" fill="${l}"/><circle cx="-5" cy="12" r="3" fill="${d}"/><circle cx="5" cy="12" r="3" fill="${d}"/>${blush(34,16,9)}${eyes(18,-12,10,mood)}${mouth(28,16,mood)}`;
+  case 'tiger': return `<circle cx="-42" cy="-42" r="16" fill="${c}"/><circle cx="42" cy="-42" r="16" fill="${c}"/><circle cx="-42" cy="-42" r="8" fill="#fff3e2"/><circle cx="42" cy="-42" r="8" fill="#fff3e2"/><circle cx="0" cy="0" r="56" fill="${c}"/><path d="M-10 -55L0 -36L10 -55M-22 -52L-14 -38M22 -52L14 -38M-56 -6L-36 0M-55 10L-38 10M56 -6L36 0M55 10L38 10" stroke="${d}" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="0" cy="24" rx="32" ry="22" fill="${l}"/><path d="M-10 12h20l-10 10z" fill="#ff7aa0"/>${blush(36,14,9)}${eyes(22,-14,11,mood)}${mouth(34,13,mood)}`;
+  case 'panda': return `<circle cx="-42" cy="-44" r="19" fill="${d}"/><circle cx="42" cy="-44" r="19" fill="${d}"/><circle cx="0" cy="0" r="58" fill="${c}"/><ellipse cx="-22" cy="-10" rx="17" ry="22" fill="${d}" transform="rotate(30 -22 -10)"/><ellipse cx="22" cy="-10" rx="17" ry="22" fill="${d}" transform="rotate(-30 22 -10)"/><ellipse cx="0" cy="14" rx="10" ry="7" fill="${d}"/>${blush(38,16,10)}${eyes(22,-12,9,mood)}${mouth(30,14,mood)}`;
+  case 'dog': return `<circle cx="0" cy="0" r="56" fill="${c}"/><ellipse cx="-24" cy="-14" rx="22" ry="20" fill="${d}" opacity=".55"/><ellipse cx="0" cy="24" rx="32" ry="24" fill="${l}"/><ellipse cx="0" cy="12" rx="12" ry="9" fill="#2a1d14"/><ellipse cx="-56" cy="4" rx="18" ry="42" fill="${d}" transform="rotate(18 -56 4)"/><ellipse cx="56" cy="4" rx="18" ry="42" fill="${d}" transform="rotate(-18 56 4)"/>${blush(34,18,9)}${eyes(22,-14,11,mood)}${mood==='happy'?`<path d="M-14 30Q0 48 14 30Z" fill="#7a1f33"/><path d="M-6 36q6 18 12 0" fill="#ff7f93"/>`:mouth(32,13,mood)}`;
+  case 'cat': return `<path d="M-52 -18L-44 -72L-10 -50Z" fill="${c}"/><path d="M52 -18L44 -72L10 -50Z" fill="${c}"/><path d="M-44 -30L-40 -60L-22 -48Z" fill="#ffb3c6"/><path d="M44 -30L40 -60L22 -48Z" fill="#ffb3c6"/><circle cx="0" cy="0" r="56" fill="${c}"/><path d="M-12 -54L-8 -38M0 -56V-38M12 -54L8 -38" stroke="${d}" stroke-width="5" stroke-linecap="round"/><ellipse cx="0" cy="24" rx="28" ry="20" fill="${l}"/><path d="M-7 13h14l-7 7z" fill="#ff7aa0"/><path d="M-30 20h-34M-30 28l-32 8M30 20h34M30 28l32 8" stroke="${d}" stroke-width="2"/>${blush(36,12,9)}${eyes(22,-14,11,mood)}${mouth(30,12,mood)}`;
   case 'pig': return `<path d="M-50 -30L-46 -70L-18 -48Z" fill="${d}"/><path d="M50 -30L46 -70L18 -48Z" fill="${d}"/><circle cx="0" cy="0" r="56" fill="${c}"/><ellipse cx="0" cy="14" rx="24" ry="17" fill="${d}"/><ellipse cx="-8" cy="14" rx="4" ry="6" fill="#8a3b52"/><ellipse cx="8" cy="14" rx="4" ry="6" fill="#8a3b52"/>${blush(36,12,10)}${eyes(22,-18,10,mood)}${mouth(38,13,mood)}`;
   }
 }
@@ -220,12 +233,18 @@ function decor(a){
   if(type==='lion') o+=Array.from({length:26},(_,i)=>{const t=i/26*Math.PI*2;return `<circle cx="${500+Math.cos(t)*560}" cy="${330+Math.sin(t)*390}" r="90" fill="${d}"/>`}).join('');
   if(type==='bear') o+=`<circle cx="80" cy="50" r="80" fill="${d}"/><circle cx="920" cy="50" r="80" fill="${d}"/><ellipse cx="500" cy="420" rx="480" ry="250" fill="${l}"/>`;
   if(type==='pig') o+=`<path d="M0 0L150 0L40 150Z" fill="${d}"/><path d="M1000 0L850 0L960 150Z" fill="${d}"/>`;
+  if(type==='elephant') o+=`<ellipse cx="-20" cy="300" rx="190" ry="280" fill="${d}"/><ellipse cx="1020" cy="300" rx="190" ry="280" fill="${d}"/><ellipse cx="-20" cy="300" rx="130" ry="210" fill="#e8b4c4"/><ellipse cx="1020" cy="300" rx="130" ry="210" fill="#e8b4c4"/><path d="M500 175Q490 90 520 30Q545 -10 600 10" stroke="${d}" stroke-width="96" fill="none" stroke-linecap="round"/><path d="M500 175Q490 90 520 30Q545 -10 600 10" stroke="${c}" stroke-width="84" fill="none" stroke-linecap="round"/><path d="M470 140h60M472 100h56M488 60h50" stroke="${d}" stroke-width="5" stroke-linecap="round"/>`;
+  if(type==='monkey') o+=`<circle cx="20" cy="330" r="120" fill="${d}"/><circle cx="980" cy="330" r="120" fill="${d}"/><circle cx="20" cy="330" r="70" fill="${l}"/><circle cx="980" cy="330" r="70" fill="${l}"/><circle cx="370" cy="100" r="95" fill="${l}"/><circle cx="630" cy="100" r="95" fill="${l}"/><ellipse cx="500" cy="420" rx="470" ry="240" fill="${l}"/>`;
+  if(type==='tiger') o+=`<ellipse cx="500" cy="430" rx="470" ry="240" fill="${l}"/>`+[[0,80,220,110],[0,200,180,210],[1000,80,780,110],[1000,200,820,210],[420,0,470,70],[580,0,530,70],[500,0,500,55]].map(([a,b,c2,d2])=>`<path d="M${a} ${b}L${c2} ${d2}" stroke="${d}" stroke-width="26" stroke-linecap="round"/>`).join('');
+  if(type==='panda') o+=`<circle cx="70" cy="40" r="85" fill="${d}"/><circle cx="930" cy="40" r="85" fill="${d}"/><ellipse cx="360" cy="100" rx="85" ry="68" fill="${d}" transform="rotate(25 360 100)"/><ellipse cx="640" cy="100" rx="85" ry="68" fill="${d}" transform="rotate(-25 640 100)"/>`;
+  if(type==='dog') o+=`<ellipse cx="40" cy="250" rx="110" ry="260" fill="${d}" transform="rotate(12 40 250)"/><ellipse cx="960" cy="250" rx="110" ry="260" fill="${d}" transform="rotate(-12 960 250)"/><ellipse cx="370" cy="95" rx="95" ry="80" fill="${d}" opacity=".5"/><ellipse cx="500" cy="430" rx="460" ry="240" fill="${l}"/>`;
+  if(type==='cat') o+=`<path d="M0 0L220 0L20 220Z" fill="${d}"/><path d="M1000 0L780 0L980 220Z" fill="${d}"/><path d="M20 20L150 20L30 150Z" fill="#ffb3c6"/><path d="M980 20L850 20L970 150Z" fill="#ffb3c6"/><path d="M440 0L455 60M500 0V60M560 0L545 60" stroke="${d}" stroke-width="14" stroke-linecap="round"/><path d="M60 330h-60M60 360l-60 20M60 300l-60 -20M940 330h60M940 360l60 20M940 300l60 -20" stroke="${d}" stroke-width="5"/>`;
   return o+`<rect width="1000" height="640" fill="url(#vig)"/>`+(type==='croc'?'':`<ellipse cx="250" cy="175" rx="55" ry="26" fill="#ff6f96" opacity=".35"/><ellipse cx="750" cy="175" rx="55" ry="26" fill="#ff6f96" opacity=".35"/>`);
 }
 function closeEyes(a,mood){
   let o=`<g transform="translate(500 0)">${eyes(130,92,38,mood,a.type==='giraffe')}</g>`;
   if(a.type==='pig') o+=`<ellipse cx="500" cy="122" rx="70" ry="46" fill="${a.d}"/><ellipse cx="476" cy="122" rx="12" ry="18" fill="#8a3b52"/><ellipse cx="524" cy="122" rx="12" ry="18" fill="#8a3b52"/>`;
-  if(a.type==='rabbit'||a.type==='bear'||a.type==='lion') o+=`<path d="M470 128h60l-30 26z" fill="${a.type==='rabbit'?'#ff7aa0':'#2a1d14'}"/>`;
+  if(['rabbit','bear','lion','tiger','panda','dog','cat','monkey'].includes(a.type)) o+=`<path d="M470 128h60l-30 26z" fill="${['rabbit','tiger','cat'].includes(a.type)?'#ff7aa0':'#2a1d14'}"/>`;
   return o;
 }
 function toothPath(t){
@@ -300,13 +319,22 @@ function say(txt,ic,{talk=true,warn=false}={}){
 const sndIcon=()=>$('snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${sound?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;
 $('snd').addEventListener('click',()=>{sound=!sound;if(!sound){stopLoop();try{speechSynthesis.cancel()}catch(e){}}sndIcon()});
 
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fsIcon=()=>$('fs').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${fsEl()?'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>':'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg>`;
+$('fs').addEventListener('click',async()=>{
+  try{
+    if(fsEl()){await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+    else{const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(!f)throw 0;await f.call(el)}
+  }catch(e){say('Celá obrazovka tady nejde. Zkus otevřít hru v novém okně.','',{talk:false,warn:true})}
+});
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,fsIcon));
 /* ---------- case generation ---------- */
 const COMPLAINT={cavity:'Bolí mě zoubek!',bone:'Něco se mi zaseklo mezi zuby!',loose:'Viklá se mi zub!',broken:'Mám ulomený zub!',dirty:'Mám špinavé zuby.',tartar:'Mám na zubech zubní kámen.'};
 function makeCase(a,level){
   const teeth=[];
   for(const row of ['u','l'])XS.forEach((x,i)=>{
     const big=a.type==='rabbit'&&row==='u'&&(i===2||i===3);
-    teeth.push({row,i,x,gy:row==='u'?edge(a,x,-1)+22:edge(a,x,1)-22,h:big?H*1.35:H,shape:a.type==='croc'||a.type==='lion'?'pointy':'round'});
+    teeth.push({row,i,x,gy:row==='u'?edge(a,x,-1)+22:edge(a,x,1)-22,h:big?H*1.35:H,shape:['croc','lion','tiger'].includes(a.type)?'pointy':'round'});
   });
   const k=level<2?2:level<5?3:4;
   const kinds=shuffle(['cavity','bone','loose','broken','dirty','tartar','cavity']).filter((v,i,s)=>s.indexOf(v)===i||v==='cavity').slice(0,k);
@@ -476,7 +504,7 @@ async function patient(){
 }
 
 /* ---------- boot ---------- */
-sndIcon();
+sndIcon();fsIcon();
 $('hero').innerHTML=`<defs>${defs(ANIMALS[0])}</defs><g filter="url(#ol)">${head(ANIMALS[0],'happy')}</g>`+`<g transform="translate(46 -14) rotate(20) scale(.6)"><g transform="translate(-50 -50)">${icon('kartacek').replace('<svg viewBox="0 0 100 100">','<svg width="100" height="100" viewBox="0 0 100 100">')}</g></g>`;
 function start(d){if(d&&Array.isArray(d.cured)){G={cured:d.cured.filter(id=>ANIMALS.some(a=>a.id===id)),n:d.n|0};stickers()}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
