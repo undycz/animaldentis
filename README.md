@@ -1,9 +1,15 @@
 # Zvířecí zubař
 
-Dětská webová hra na zubaře. Do ordinace chodí zvířátka (hroch, žirafa, zajíc, krokodýl, lev, medvěd, prasátko, slon, opice, tygr, panda, pejsek, kočka), sednou si do křesla a otevřou pusu. Dítě vezme správný nástroj z poličky a přiloží ho k zubu tam, kde bliká žlutý kroužek.
+Dětská webová hra na zubaře. V čekárně sedí zvířátka a dítě si vybere, koho vezme první. Zvířátko přijde do ordinace, sedne si do křesla a otevře pusu. Dítě vezme správný nástroj z poličky a přiloží ho k zubu tam, kde bliká žlutý kroužek.
 
-Zákroky: prohlídka zrcátkem, čištění kartáčkem, zubní kámen škrabkou, kaz (injekce, vrtačka, plomba, lampička), zaseknutá kost pinzetou, viklavý zub (injekce, kleště), ulomený zub zlatou korunkou a nakonec výplach vodou.
+**Zvířátka:** hroch, žirafa, zajíc, krokodýl, lev, medvěd, prasátko, slon, opice, tygr, panda, pejsek, kočka a za hvězdičky jednorožec a dráček.
+
+**Zákroky:** prohlídka zrcátkem, čištění kartáčkem, zubní kámen škrabkou, kaz (injekce, vrtačka, plomba, lampička), zaseknutá kost, rybí kost, bonbon nebo mrkev pinzetou, viklavý zub (injekce, kleště), ulomený zub zlatou korunkou, křivý zub rovnátky, bělení žlutých zubů, afta dezinfekcí a nakonec výplach vodou.
+
+**Odměny:** za každé vyléčené zvířátko dostane dítě hvězdičky (3 v lehké hře, 5 v těžké). Za ně si odemyká barvy křesla, barvy pláště zubaře a nová zvířátka.
+
+**Obtížnost:** v lehké hře se správný nástroj sám zvýrazní, v těžké hře nápověda chybí.
 
 ## Spuštění
 
-Celá hra je jeden soubor `index.html` bez závislostí. Stačí ho otevřít v prohlížeči, nebo zapnout GitHub Pages (Settings → Pages → branch `main`, složka `/`).
+Celá hra je jeden soubor `index.html` bez závislostí. Stačí ho otevřít v prohlížeči, nebo zapnout GitHub Pages (Settings → Pages → branch `main`, složka `/`). Postup se ukládá v prohlížeči.

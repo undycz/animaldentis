@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Zvířecí zubař</title>
-<meta name="claude:search" content="Dětská webová hra na zubaře. Do ordinace přicházejí zvířátka jako hroch, žirafa, zajíc, krokodýl nebo lev, sednou si do křesla a otevřou pusu. Dítě přetahuje zubařské nástroje jako kartáček, vrtačku, plombu, injekci, kleště nebo pinzetu k zářícímu místu na zubu a postupně zvířátku spraví zuby. Barevná kreslená ordinace s mluveným průvodcem.">
+<meta name="claude:search" content="Dětská webová hra na zubaře. Do ordinace přicházejí zvířátka jako hroch, žirafa, zajíc, krokodýl nebo lev, sednou si do křesla a otevřou pusu. Dítě si v čekárně vybere pacienta a přetahuje zubařské nástroje jako kartáček, vrtačku, plombu, injekci, kleště, pinzetu nebo rovnátka k zářícímu místu na zubu. Za vyléčená zvířátka sbírá hvězdičky a odemyká barvy křesla, pláště a nová zvířátka. Barevná kreslená ordinace s mluveným průvodcem.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -21,6 +21,32 @@ header h1{font-size:24px;margin:0;line-height:1;font-weight:800;white-space:nowr
 #stickers .count{font-weight:800;font-size:18px;margin-left:4px}
 header button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff2;color:#fff;cursor:pointer;display:grid;place-items:center}
 header button svg{width:24px;height:24px}
+header .starBtn{width:auto;border-radius:22px;padding:0 14px 0 10px;gap:4px;display:flex;font:800 21px "Baloo 2",sans-serif;color:#fff}
+header .starBtn svg{width:28px;height:28px}
+header .starBtn.ready{animation:hint .6s infinite alternate;background:#ffd43b55}
+.bump{animation:bump .5s}
+@keyframes bump{50%{transform:scale(1.35)}}
+#shop{position:fixed;inset:0;z-index:25;background:#06303acc;display:grid;place-items:center;padding:12px}
+#shop[hidden]{display:none}
+.panel{background:#fff;border-radius:24px;max-width:760px;width:100%;max-height:94vh;overflow:auto;padding:14px 18px 18px;box-shadow:0 10px 40px #0006}
+.ph{display:flex;align-items:center;gap:12px;position:sticky;top:-14px;background:#fff;padding:6px 0;z-index:1}
+.ph h2{margin:0;font-size:32px;line-height:1;flex:1}
+.bal{display:flex;align-items:center;gap:4px;font-weight:800;font-size:24px}.bal svg{width:30px;height:30px}
+#shopX{font:800 18px "Baloo 2",sans-serif;border:0;border-radius:22px;background:var(--teal);color:#fff;padding:8px 18px;min-height:44px;cursor:pointer}
+.panel h3{margin:14px 0 6px;font-size:21px}
+#shopMsg{min-height:24px;font-weight:700;color:#d94f84}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.item{border:3px solid #e3efee;border-radius:16px;background:#f7fbfb;padding:8px 4px;font:700 15px/1.15 "Baloo 2",sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-height:44px}
+.item.sel{border-color:var(--teal);background:#dff6f2}
+.item .sw{width:54px;height:54px;border-radius:50%;border:3px solid #0001}
+.item svg.m{width:62px;height:62px}
+.item .pr{display:flex;align-items:center;gap:2px;color:#a06f00}.item .pr svg{width:18px;height:18px}
+.item.poor{opacity:.55}
+.bob{animation:bob 1.3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{to{transform:translateY(-8px) scaleY(1.02)}}
+.wave{animation:wave .4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0% 100%}
+@keyframes wave{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@media(max-width:520px){#stickers svg{display:none}header h1{font-size:19px}}
 #say{display:flex;align-items:center;gap:10px;margin:0 10px;padding:6px 14px;min-height:62px;background:#fff;border-radius:18px 18px 0 0;font-weight:700;font-size:clamp(17px,2.6vw,24px)}
 #say .ic{width:50px;height:50px;flex:none;background:#fff6d6;border-radius:14px;display:grid;place-items:center}
 #say .ic svg{width:44px;height:44px}
@@ -30,10 +56,10 @@ header button svg{width:24px;height:24px}
 #stage{position:relative;flex:1;margin:0 10px;border-radius:0 0 18px 18px;box-shadow:inset 0 0 0 4px #ffffff55;background:#bfe9e2;overflow:hidden;touch-action:none}
 #scene{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s}
 #scene.fade{opacity:0}
-#tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;padding:8px 10px 10px;background:#0f6f78;touch-action:none}
+#tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px;padding:8px 10px 10px;background:#0f6f78;touch-action:none}
 .tool{border:0;border-radius:16px;background:linear-gradient(#fff,#e9f5f3);box-shadow:0 4px 0 #0a4f55;padding:4px 2px 2px;cursor:grab;display:flex;flex-direction:column;align-items:center;font:700 13px/1.1 "Baloo 2",sans-serif;color:var(--ink);touch-action:none;transition:transform .15s,opacity .15s}
-.tool svg{width:52px;height:52px;pointer-events:none}
-.tool span{pointer-events:none}
+.tool svg{width:46px;height:46px;pointer-events:none}
+.tool span{pointer-events:none;font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tool.out{opacity:.25}
 .tool.hint{animation:hint .7s infinite alternate;background:#fff3b0;box-shadow:0 0 0 4px var(--sun)}
 @keyframes hint{to{transform:translateY(-8px) scale(1.08)}}
@@ -45,8 +71,11 @@ header button svg{width:24px;height:24px}
 #start h2{font-size:clamp(40px,8vw,72px);line-height:1.05;margin:0 0 6px;font-weight:800}
 #start p{font-size:20px;margin:0 0 20px;opacity:.9}
 #start svg.hero{width:min(360px,70vw);height:auto;display:block;margin:0 auto 10px}
-#go{font:800 26px "Baloo 2",sans-serif;padding:12px 34px;border:0;border-radius:40px;background:var(--sun);color:var(--ink);cursor:pointer;box-shadow:0 6px 0 #c9a000}
-#go:active{transform:translateY(4px);box-shadow:0 2px 0 #c9a000}
+.modes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+#start .small{font-size:16px;margin:16px 0 0;opacity:.85}
+.go.sel{outline:4px solid #fff;outline-offset:3px}
+.go{font:800 26px "Baloo 2",sans-serif;padding:12px 34px;border:0;border-radius:40px;background:var(--sun);color:var(--ink);cursor:pointer;box-shadow:0 6px 0 #c9a000}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #c9a000}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 /* svg anim */
 .walk .legA{animation:legA .35s infinite alternate;transform-box:fill-box;transform-origin:50% 0}
@@ -77,6 +106,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <header>
     <h1>Zvířecí zubař</h1>
     <div id="stickers" aria-label="Vyléčená zvířátka"></div>
+    <button id="shopBtn" class="starBtn" aria-label="Hvězdičky a odměny"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z" fill="#ffd43b" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round"/></svg><b id="starN">0</b></button>
     <button id="fs" aria-label="Celá obrazovka"></button>
     <button id="snd" aria-label="Zvuk zapnout nebo vypnout"></button>
   </header>
@@ -92,16 +122,19 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <radialGradient id="mg" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#5c0d1f"/><stop offset=".5" stop-color="#8e2236"/><stop offset="1" stop-color="#5a1022"/></radialGradient>
 <radialGradient id="tng" cx=".45" cy=".3" r=".75"><stop offset="0" stop-color="#ffb0bd"/><stop offset="1" stop-color="#e45a76"/></radialGradient>
 <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
-<linearGradient id="chair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cc4b8"/><stop offset="1" stop-color="#11867e"/></linearGradient>
+<linearGradient id="chair" x1="0" y1="0" x2="0" y2="1"><stop id="chs0" offset="0" stop-color="#3cc4b8"/><stop id="chs1" offset="1" stop-color="#11867e"/></linearGradient>
+<linearGradient id="tgy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9bf6a"/><stop offset=".3" stop-color="#f3df92"/><stop offset="1" stop-color="#e6cc78"/></linearGradient>
 <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#6f8296"/><stop offset=".4" stop-color="#c3d0db"/><stop offset="1" stop-color="#7d8ea0"/></linearGradient>
 </defs></svg>
 <div id="held"></div>
+<div id="shop" hidden><div class="panel"><div class="ph"><h2>Odměny</h2><div class="bal"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z" fill="#ffd43b" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round"/></svg><b id="bal">0</b></div><button id="shopX">Hrát dál</button></div><div id="shopMsg"></div><div id="shopBody"></div></div></div>
 <div id="start">
   <div>
     <svg class="hero" id="hero" viewBox="-100 -110 200 190"></svg>
     <h2>Zvířecí zubař</h2>
     <p>Zvířátka bolí zoubky. Vezmi nástroj a přilož ho tam, kde to svítí.</p>
-    <button id="go">Otevřít ordinaci</button>
+    <div class="modes"><button class="go" data-m="easy">Lehká hra</button><button class="go" data-m="hard">Těžká hra</button></div>
+    <p class="small">Lehká: správný nástroj se sám ukáže. Těžká: bez nápovědy, ale za víc hvězdiček.</p>
   </div>
 </div>
 <script>
@@ -120,8 +153,14 @@ const ANIMALS=[
  {id:'tygr',name:'Tygr',c:'#f59a3a',d:'#2a1d14',l:'#fff3e2',type:'tiger'},
  {id:'panda',name:'Panda',c:'#f4f3ee',d:'#2b2b2e',l:'#ffffff',type:'panda'},
  {id:'pejsek',name:'Pejsek',c:'#e2b680',d:'#8a5a32',l:'#fbe8cc',type:'dog'},
- {id:'kocka',name:'Kočka',c:'#b9b4c4',d:'#6f6880',l:'#ece9f2',type:'cat'}
+ {id:'kocka',name:'Kočka',c:'#b9b4c4',d:'#6f6880',l:'#ece9f2',type:'cat'},
+ {id:'jednorozec',name:'Jednorožec',c:'#fbf4ff',d:'#c9a8e8',l:'#ffe0ef',type:'unicorn',cost:20},
+ {id:'dracek',name:'Dráček',c:'#9b7be0',d:'#6a4fc0',l:'#ffd98a',type:'dragon',cost:30}
 ];
+const byId=id=>ANIMALS.find(a=>a.id===id);
+const CHAIRS=[{id:'tyrkysove',name:'Tyrkysové',c:['#3cc4b8','#11867e'],cost:0},{id:'ruzove',name:'Růžové',c:['#ff9cc0','#d94f84'],cost:5},{id:'fialove',name:'Fialové',c:['#b9a0ff','#7451d6'],cost:8},{id:'zlute',name:'Žluté',c:['#ffe066','#e0a800'],cost:12},{id:'cervene',name:'Červené',c:['#ff7d70','#c9352b'],cost:16}];
+const COATS=[{id:'bily',name:'Bílý',c:'#ffffff',cost:0},{id:'modry',name:'Modrý',c:'#8fd0ff',cost:6},{id:'zeleny',name:'Zelený',c:'#9be8b4',cost:10},{id:'ruzovy',name:'Růžový',c:'#ffb8d6',cost:14},{id:'fialovy',name:'Fialový',c:'#cdb0ff',cost:18}];
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z" fill="#ffd43b" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const TOOLS=[
  {id:'zrcatko',name:'Zrcátko',hold:.9,loop:null},
  {id:'kartacek',name:'Kartáček',hold:1.4,loop:'brush'},
@@ -133,6 +172,9 @@ const TOOLS=[
  {id:'kleste',name:'Kleště',hold:1.3,loop:null},
  {id:'pinzeta',name:'Pinzeta',hold:.9,loop:null},
  {id:'korunka',name:'Korunka',hold:1,loop:null},
+ {id:'rovnatka',name:'Rovnátka',hold:1.1,loop:null},
+ {id:'beleni',name:'Bělení',hold:1.5,loop:'brush'},
+ {id:'dezinfekce',name:'Dezinfekce',hold:1.2,loop:null},
  {id:'voda',name:'Voda',hold:1.5,loop:'water'}
 ];
 const T=Object.fromEntries(TOOLS.map(t=>[t.id,t]));
@@ -149,6 +191,9 @@ const ICON={
  kleste:'<path d="M46.5 6Q41 28 48 44L38 92" stroke="#8c99a6" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M53.5 6Q59 28 52 44L62 92" stroke="#8c99a6" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M44 62L38 92M56 62L62 92" stroke="#ff9f43" stroke-width="11" stroke-linecap="round"/><circle cx="50" cy="44" r="5" fill="#56636f"/>',
  pinzeta:'<path d="M47 6L41 90Q50 98 59 90L53 6" stroke="#a2afbb" stroke-width="5.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M43 60h14" stroke="#ff9f43" stroke-width="4" stroke-linecap="round"/>',
  korunka:'<rect x="47" y="40" width="6" height="56" rx="3" fill="#8e9cab"/><path d="M35 12H65V32Q65 43 56 43H44Q35 43 35 32Z" fill="#f4c430" stroke="#c48f12" stroke-width="2.5"/><path d="M35 12L40 3L45 11L50 3L55 11L60 3L65 12" fill="#f4c430" stroke="#c48f12" stroke-width="2.5" stroke-linejoin="round"/><path d="M41 18V34" stroke="#fff5c0" stroke-width="3" stroke-linecap="round"/>',
+ rovnatka:'<rect x="47" y="40" width="6" height="56" rx="3" fill="#8e9cab"/><rect x="33" y="8" width="34" height="32" rx="8" fill="#fffdf4" stroke="#cdbf9e" stroke-width="2.5"/><path d="M27 24H73" stroke="#6f8296" stroke-width="3.5" stroke-linecap="round"/><rect x="42" y="16" width="16" height="16" rx="3" fill="#d6e0e8" stroke="#6f8296" stroke-width="2.5"/>',
+ beleni:'<rect x="41" y="30" width="18" height="66" rx="8" fill="#7fe3f0" stroke="#2f9fb0" stroke-width="2"/><rect x="42" y="46" width="16" height="10" fill="#fff"/><path d="M44 30L47 12H53L56 30Z" fill="#e8fbff" stroke="#2f9fb0" stroke-width="2"/><path d="M38 6l4 4M50 0v6M62 6l-4 4" stroke="#ffc400" stroke-width="3.5" stroke-linecap="round"/>',
+ dezinfekce:'<rect x="47.5" y="24" width="5" height="72" rx="2.5" fill="#fff" stroke="#b9c6d1" stroke-width="1.5"/><ellipse cx="50" cy="16" rx="10" ry="14" fill="#fff" stroke="#b9c6d1" stroke-width="2"/><ellipse cx="50" cy="15" rx="7" ry="9" fill="#ff8fc8" opacity=".75"/><rect x="40" y="62" width="20" height="26" rx="5" fill="#ff8fc8" opacity=".35"/>',
  voda:'<rect x="41" y="30" width="18" height="66" rx="8" fill="#eef3f7" stroke="#8fa2b4" stroke-width="2"/><rect x="42" y="50" width="16" height="9" fill="#2f8fd8"/><path d="M50 31V14" stroke="#8fa2b4" stroke-width="6" stroke-linecap="round"/><path d="M50 0Q42 9 50 12Q58 9 50 0Z" fill="#3aa0ff"/>'
 };
 const icon=id=>`<svg viewBox="0 0 100 100"><g transform="rotate(-45 50 50)">${ICON[id]}</g></svg>`;
@@ -160,6 +205,7 @@ function defs(a){return `<radialGradient id="ag-${a.id}" cx=".35" cy=".28" r=".8
 const blush=(x,y,r)=>[-1,1].map(s=>`<ellipse cx="${x*s}" cy="${y}" rx="${r}" ry="${r*.6}" fill="#ff6f96" opacity=".38"/>`).join('');
 /* ---------- animal heads ---------- */
 function eyes(x,y,r,mood,lash){
+  if(mood==='squint') return [-1,1].map(s=>`<path d="M${x*s+r*.7*s} ${y-r*.6}L${x*s-r*.6*s} ${y}L${x*s+r*.7*s} ${y+r*.6}" stroke="#2a1d14" stroke-width="${r*.32}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
   if(mood==='happy') return [-1,1].map(s=>`<path d="M${x*s-r*.8} ${y+2}Q${x*s} ${y-r} ${x*s+r*.8} ${y+2}" stroke="#2a1d14" stroke-width="${r*.35}" fill="none" stroke-linecap="round"/>`).join('');
   let o=[-1,1].map(s=>`<g class="blink"><circle cx="${x*s}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x*s+r*.15}" cy="${y+r*.2}" r="${r*.55}" fill="#2a1d14"/><circle cx="${x*s+r*.35}" cy="${y-r*.05}" r="${r*.22}" fill="#fff"/><circle cx="${x*s-r*.1}" cy="${y+r*.45}" r="${r*.1}" fill="#fff" opacity=".8"/></g>`).join('');
   if(lash) o+=[-1,1].map(s=>`<path d="M${x*s-r*.7} ${y-r*.8}l-4 -7M${x*s} ${y-r}v-8M${x*s+r*.7} ${y-r*.8}l4 -7" stroke="#2a1d14" stroke-width="2.5" stroke-linecap="round"/>`).join('');
@@ -185,6 +231,8 @@ function head(a,mood){
   case 'panda': return `<circle cx="-42" cy="-44" r="19" fill="${d}"/><circle cx="42" cy="-44" r="19" fill="${d}"/><circle cx="0" cy="0" r="58" fill="${c}"/><ellipse cx="-22" cy="-10" rx="17" ry="22" fill="${d}" transform="rotate(30 -22 -10)"/><ellipse cx="22" cy="-10" rx="17" ry="22" fill="${d}" transform="rotate(-30 22 -10)"/><ellipse cx="0" cy="14" rx="10" ry="7" fill="${d}"/>${blush(38,16,10)}${eyes(22,-12,9,mood)}${mouth(30,14,mood)}`;
   case 'dog': return `<circle cx="0" cy="0" r="56" fill="${c}"/><ellipse cx="-24" cy="-14" rx="22" ry="20" fill="${d}" opacity=".55"/><ellipse cx="0" cy="24" rx="32" ry="24" fill="${l}"/><ellipse cx="0" cy="12" rx="12" ry="9" fill="#2a1d14"/><ellipse cx="-56" cy="4" rx="18" ry="42" fill="${d}" transform="rotate(18 -56 4)"/><ellipse cx="56" cy="4" rx="18" ry="42" fill="${d}" transform="rotate(-18 56 4)"/>${blush(34,18,9)}${eyes(22,-14,11,mood)}${mood==='happy'?`<path d="M-14 30Q0 48 14 30Z" fill="#7a1f33"/><path d="M-6 36q6 18 12 0" fill="#ff7f93"/>`:mouth(32,13,mood)}`;
   case 'cat': return `<path d="M-52 -18L-44 -72L-10 -50Z" fill="${c}"/><path d="M52 -18L44 -72L10 -50Z" fill="${c}"/><path d="M-44 -30L-40 -60L-22 -48Z" fill="#ffb3c6"/><path d="M44 -30L40 -60L22 -48Z" fill="#ffb3c6"/><circle cx="0" cy="0" r="56" fill="${c}"/><path d="M-12 -54L-8 -38M0 -56V-38M12 -54L8 -38" stroke="${d}" stroke-width="5" stroke-linecap="round"/><ellipse cx="0" cy="24" rx="28" ry="20" fill="${l}"/><path d="M-7 13h14l-7 7z" fill="#ff7aa0"/><path d="M-30 20h-34M-30 28l-32 8M30 20h34M30 28l32 8" stroke="${d}" stroke-width="2"/>${blush(36,12,9)}${eyes(22,-14,11,mood)}${mouth(30,12,mood)}`;
+  case 'unicorn': return `${['#ff6b8b','#ffb347','#ffe066','#7ee081','#6cc6ff','#b28dff'].map((col,i)=>`<circle cx="${-46+i*3}" cy="${-46+i*17}" r="22" fill="${col}"/>`).join('')}<path d="M-32 -44L-24 -80L-8 -50Z" fill="${c}"/><path d="M32 -44L24 -80L8 -50Z" fill="${c}"/><ellipse cx="0" cy="-2" rx="50" ry="56" fill="${c}"/><path d="M-9 -50L0 -108L9 -50Z" fill="#ffd43b" stroke="#e0a800" stroke-width="2.5" stroke-linejoin="round"/><path d="M-6 -66L6 -72M-4 -82L5 -86" stroke="#e0a800" stroke-width="2.5"/><ellipse cx="0" cy="32" rx="38" ry="28" fill="${l}"/><ellipse cx="-12" cy="28" rx="4" ry="6" fill="#d98aa8"/><ellipse cx="12" cy="28" rx="4" ry="6" fill="#d98aa8"/>${blush(34,10,9)}${eyes(20,-14,11,mood,1)}${mouth(44,12,mood)}`;
+  case 'dragon': return `<path d="M-30 -42Q-56 -80 -32 -104Q-36 -76 -14 -52Z" fill="#ffe08a"/><path d="M30 -42Q56 -80 32 -104Q36 -76 14 -52Z" fill="#ffe08a"/><path d="M-16 -50l8 -18l8 14l8 -14l8 18Z" fill="${d}"/><circle cx="0" cy="0" r="56" fill="${c}"/><ellipse cx="0" cy="26" rx="34" ry="24" fill="${l}"/><circle cx="-9" cy="14" r="4" fill="${d}"/><circle cx="9" cy="14" r="4" fill="${d}"/>${blush(36,12,9)}${eyes(22,-16,11,mood)}${mouth(34,13,mood)}`;
   case 'pig': return `<path d="M-50 -30L-46 -70L-18 -48Z" fill="${d}"/><path d="M50 -30L46 -70L18 -48Z" fill="${d}"/><circle cx="0" cy="0" r="56" fill="${c}"/><ellipse cx="0" cy="14" rx="24" ry="17" fill="${d}"/><ellipse cx="-8" cy="14" rx="4" ry="6" fill="#8a3b52"/><ellipse cx="8" cy="14" rx="4" ry="6" fill="#8a3b52"/>${blush(36,12,10)}${eyes(22,-18,10,mood)}${mouth(38,13,mood)}`;
   }
 }
@@ -193,10 +241,32 @@ function body(a,mood,walk){
   if(type==='croc') return `<g class="${cls}"><path d="M-70 -40Q-160 -40 -190 -10Q-140 -20 -70 -20Z" fill="${c}"/><rect class="legA" x="-60" y="-30" width="20" height="30" rx="8" fill="${d}"/><rect class="legB" x="20" y="-30" width="20" height="30" rx="8" fill="${d}"/><ellipse cx="-10" cy="-42" rx="90" ry="30" fill="${c}"/><path d="M-70 -66l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10" fill="${d}"/><g transform="translate(110 -54) scale(.75)">${head(a,mood)}</g></g>`;
   const neck=type==='giraffe'?`<path d="M30 -100L50 -250L90 -250L80 -100Z" fill="${c}"/><path d="M50 -150q10 -8 16 2q-6 10 -16 -2zM60 -210q12 -4 14 8q-12 4 -14 -8zM55 -120q12 -2 12 10q-12 2 -12 -10z" fill="#c9852f"/>`:'';
   const hy=type==='giraffe'?-270:-150, hx=type==='giraffe'?70:78;
+  const wings=type==='dragon'?`<path d="M-10 -130L-80 -230L-60 -170L-120 -190L-70 -130L-110 -120L-40 -100Z" fill="${d}"/>`:'';
+  const arm=mood==='happy'?`<g class="wave"><path d="M30 -110L52 -168" stroke="${c}" stroke-width="22" stroke-linecap="round"/><circle cx="54" cy="-172" r="15" fill="${l}"/></g>`:'';
   const tail=type==='pig'?`<path d="M-84 -90q-14 -6 -10 -16q8 -4 6 6" stroke="${d}" stroke-width="4" fill="none"/>`:type==='rabbit'?`<circle cx="-84" cy="-86" r="16" fill="#fff"/>`:type==='lion'?`<path d="M-80 -90Q-120 -110 -118 -140" stroke="${c}" stroke-width="6" fill="none"/><circle cx="-118" cy="-142" r="10" fill="${d}"/>`:`<path d="M-80 -90q-20 0 -24 14" stroke="${d}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
-  return `<g class="${cls}">${tail}<rect class="legB" x="-62" y="-50" width="24" height="50" rx="10" fill="${d}"/><rect class="legA" x="34" y="-50" width="24" height="50" rx="10" fill="${d}"/>${neck}<ellipse cx="0" cy="-88" rx="${type==='rabbit'?70:86}" ry="${type==='rabbit'?56:60}" fill="${c}"/><ellipse cx="6" cy="-74" rx="54" ry="34" fill="${l}"/><rect class="legA" x="-40" y="-50" width="24" height="50" rx="10" fill="${c}"/><rect class="legB" x="12" y="-50" width="24" height="50" rx="10" fill="${c}"/><g transform="translate(${hx} ${hy}) scale(.82)">${head(a,mood)}</g></g>`;
+  return `<g class="${cls}">${wings}${tail}<rect class="legB" x="-62" y="-50" width="24" height="50" rx="10" fill="${d}"/><rect class="legA" x="34" y="-50" width="24" height="50" rx="10" fill="${d}"/>${neck}<ellipse cx="0" cy="-88" rx="${type==='rabbit'?70:86}" ry="${type==='rabbit'?56:60}" fill="${c}"/><ellipse cx="6" cy="-74" rx="54" ry="34" fill="${l}"/><rect class="legA" x="-40" y="-50" width="24" height="50" rx="10" fill="${c}"/><rect class="legB" x="12" y="-50" width="24" height="50" rx="10" fill="${c}"/><g transform="translate(${hx} ${hy}) scale(.82)">${head(a,mood)}</g>${arm}</g>`;
 }
 const mini=a=>`<svg viewBox="-100 -105 200 200"><defs>${defs(a)}</defs><g filter="url(#ol)">${head(a,'happy')}</g></svg>`;
+
+/* ---------- dentist ---------- */
+function doctor(coat){return `<g filter="url(#ol)"><rect x="-26" y="-70" width="20" height="70" rx="8" fill="#3b4a6b"/><rect x="6" y="-70" width="20" height="70" rx="8" fill="#3b4a6b"/><path d="M-44 -190Q-48 -60 -40 -50H40Q48 -60 44 -190Q0 -205 -44 -190Z" fill="${coat}"/><path d="M0 -194V-52" stroke="#0002" stroke-width="3"/><circle cx="-6" cy="-140" r="3" fill="#0003"/><circle cx="-6" cy="-110" r="3" fill="#0003"/><rect x="14" y="-150" width="20" height="16" rx="3" fill="#0001"/><path d="M-12 -196L0 -172L12 -196Z" fill="#9fdcff"/><path d="M-44 -180Q-72 -130 -42 -102" stroke="${coat}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M44 -180Q78 -150 62 -120" stroke="${coat}" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="-40" cy="-100" r="11" fill="#f3c9a8"/><circle cx="64" cy="-118" r="11" fill="#f3c9a8"/><path d="M64 -126L84 -170" stroke="#8e9cab" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="-176" r="9" fill="#d3eefc" stroke="#7d8b99" stroke-width="3"/><rect x="-10" y="-214" width="20" height="22" fill="#f3c9a8"/><circle cx="0" cy="-246" r="38" fill="#f3c9a8"/><path d="M-40 -246Q-44 -294 0 -292Q44 -294 40 -246Q32 -272 0 -274Q-32 -272 -40 -246Z" fill="#7a4a2a"/><circle cx="0" cy="-274" r="12" fill="#dfe7ee" stroke="#8fa2b4" stroke-width="4"/><circle cx="-13" cy="-244" r="4.5" fill="#2a1d14"/><circle cx="13" cy="-244" r="4.5" fill="#2a1d14"/><path d="M-12 -228Q0 -217 12 -228" stroke="#2a1d14" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="-25" cy="-232" rx="7" ry="4" fill="#ff8fa3" opacity=".6"/><ellipse cx="25" cy="-232" rx="7" ry="4" fill="#ff8fa3" opacity=".6"/></g>`}
+
+/* ---------- waiting room ---------- */
+function waitRoom(){
+  return `<rect width="1000" height="470" fill="#ffe2a8"/>${Array.from({length:13},(_,i)=>`<rect x="${i*80+20}" y="0" width="26" height="470" fill="#ffd994"/>`).join('')}
+  <rect y="460" width="1000" height="180" fill="#d9a066"/>${Array.from({length:6},(_,i)=>`<path d="M0 ${470+i*30}H1000" stroke="#c48a52" stroke-width="3"/>`).join('')}<rect y="452" width="1000" height="14" fill="#f0a35a"/>
+  <rect x="40" y="70" width="190" height="150" rx="12" fill="#fff"/><rect x="52" y="82" width="166" height="126" rx="6" fill="#8fd3ff"/><circle cx="180" cy="118" r="22" fill="#ffd43b"/><path d="M52 190Q100 150 150 190T218 180V208H52Z" fill="#7ed389"/><path d="M135 82V208M52 145H218" stroke="#fff" stroke-width="8"/>
+  <rect x="360" y="40" width="280" height="150" rx="14" fill="#fff" stroke="#1aa39a" stroke-width="8"/><text x="500" y="98" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="34" fill="#1aa39a">Čekárna</text><text x="500" y="150" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="700" font-size="24" fill="#123a44">Čisti si zoubky!</text>
+  <rect x="800" y="150" width="170" height="312" rx="10" fill="#1aa39a"/><rect x="818" y="168" width="134" height="294" rx="6" fill="#3cc4b8"/><rect x="830" y="190" width="110" height="44" rx="8" fill="#fff"/><text x="885" y="221" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="22" fill="#1aa39a">Ordinace</text><circle cx="832" cy="330" r="9" fill="#ffd43b"/>
+  <g transform="translate(730 460)"><path d="M-24 -44H24L18 0H-18Z" fill="#ff5d8f"/><circle cx="0" cy="-70" r="30" fill="#3fae5a"/><circle cx="-22" cy="-56" r="20" fill="#2e9a4a"/><circle cx="22" cy="-56" r="20" fill="#2e9a4a"/></g>
+  <rect x="70" y="300" width="620" height="40" rx="14" fill="#c46a2a"/><rect x="70" y="420" width="620" height="34" rx="12" fill="#e08a3c"/><rect x="100" y="452" width="20" height="60" fill="#a8551e"/><rect x="640" y="452" width="20" height="60" fill="#a8551e"/>
+  <g id="queue"></g>`;
+}
+function drawQueue(fresh){
+  const q=$('queue');if(!q)return;
+  q.innerHTML=G.queue.map((id,i)=>{const a=byId(id),x=180+i*200;
+    return `<g data-q="${i}" style="cursor:pointer"><rect x="${x-95}" y="150" width="190" height="440" fill="transparent"/><defs>${defs(a)}</defs><g class="${fresh===i?'pop':''}"><g transform="translate(${x-20} 432) scale(.6)"><g class="bob" style="animation-delay:${i*.35}s"><g filter="url(#ol)">${body(a,'sad',false)}</g></g></g></g><rect x="${x-82}" y="535" width="164" height="50" rx="25" fill="#fff" stroke="#ff9f43" stroke-width="5"/><text x="${x}" y="570" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="27" fill="#123a44">${a.name}</text></g>`}).join('');
+}
 
 /* ---------- room scene ---------- */
 function room(){
@@ -215,6 +285,7 @@ function room(){
   <rect x="826" y="310" width="138" height="18" rx="6" fill="#d6e0e8"/><g transform="translate(850 260) scale(.45)">${icon('kartacek').replace('<svg viewBox="0 0 100 100">','<svg width="100" height="100" viewBox="0 0 100 100">')}</g><g transform="translate(900 262) scale(.45)">${icon('zrcatko').replace('<svg viewBox="0 0 100 100">','<svg width="100" height="100" viewBox="0 0 100 100">')}</g>
   <rect x="535" y="400" width="50" height="140" fill="url(#metal)"/><ellipse cx="560" cy="548" rx="110" ry="18" fill="#4f6273"/><ellipse cx="560" cy="542" rx="110" ry="18" fill="url(#metal)"/>
   <path d="M690 400L760 190Q770 165 790 175L800 182Q808 192 800 210L740 410Z" fill="url(#chair)"/><path d="M712 380L770 200" stroke="#7fe3da" stroke-width="6" stroke-linecap="round" opacity=".6"/><rect x="755" y="150" width="70" height="42" rx="20" fill="#14857e" transform="rotate(18 790 170)"/>
+  <g transform="translate(905 566) scale(.9)">${doctor((COATS.find(c=>c.id===G.coat)||COATS[0]).c)}</g>
   <g id="pat"></g>
   <rect x="430" y="380" width="320" height="44" rx="22" fill="url(#chair)"/><rect x="450" y="388" width="280" height="10" rx="5" fill="#5fd0c6"/>
   <path d="M430 402Q400 405 390 450" stroke="#14857e" stroke-width="16" fill="none" stroke-linecap="round"/>`;
@@ -239,10 +310,13 @@ function decor(a){
   if(type==='panda') o+=`<circle cx="70" cy="40" r="85" fill="${d}"/><circle cx="930" cy="40" r="85" fill="${d}"/><ellipse cx="360" cy="100" rx="85" ry="68" fill="${d}" transform="rotate(25 360 100)"/><ellipse cx="640" cy="100" rx="85" ry="68" fill="${d}" transform="rotate(-25 640 100)"/>`;
   if(type==='dog') o+=`<ellipse cx="40" cy="250" rx="110" ry="260" fill="${d}" transform="rotate(12 40 250)"/><ellipse cx="960" cy="250" rx="110" ry="260" fill="${d}" transform="rotate(-12 960 250)"/><ellipse cx="370" cy="95" rx="95" ry="80" fill="${d}" opacity=".5"/><ellipse cx="500" cy="430" rx="460" ry="240" fill="${l}"/>`;
   if(type==='cat') o+=`<path d="M0 0L220 0L20 220Z" fill="${d}"/><path d="M1000 0L780 0L980 220Z" fill="${d}"/><path d="M20 20L150 20L30 150Z" fill="#ffb3c6"/><path d="M980 20L850 20L970 150Z" fill="#ffb3c6"/><path d="M440 0L455 60M500 0V60M560 0L545 60" stroke="${d}" stroke-width="14" stroke-linecap="round"/><path d="M60 330h-60M60 360l-60 20M60 300l-60 -20M940 330h60M940 360l60 20M940 300l60 -20" stroke="${d}" stroke-width="5"/>`;
+  if(type==='unicorn') o+=Array.from({length:12},(_,i)=>`<circle cx="${i*34-20}" cy="${360-i*34}" r="74" fill="${['#ff6b8b','#ffb347','#ffe066','#7ee081','#6cc6ff','#b28dff'][i%6]}"/>`).join('')+`<path d="M1000 0L850 0L970 160Z" fill="${d}"/><ellipse cx="500" cy="430" rx="470" ry="240" fill="${l}"/><path d="M462 74L500 -40L538 74Z" fill="#ffd43b" stroke="#e0a800" stroke-width="5" stroke-linejoin="round"/><path d="M474 40L526 24M484 6L516 -6" stroke="#e0a800" stroke-width="5"/>`;
+  if(type==='dragon') o+=`<path d="M40 0Q20 140 170 200Q90 110 150 0Z" fill="#ffe08a"/><path d="M960 0Q980 140 830 200Q910 110 850 0Z" fill="#ffe08a"/><path d="M400 0l25 50l25 -50l25 50l25 -50l25 50l25 -50l25 50l25 -50Z" fill="${d}"/><ellipse cx="500" cy="430" rx="470" ry="240" fill="${l}"/>`;
   return o+`<rect width="1000" height="640" fill="url(#vig)"/>`+(type==='croc'?'':`<ellipse cx="250" cy="175" rx="55" ry="26" fill="#ff6f96" opacity=".35"/><ellipse cx="750" cy="175" rx="55" ry="26" fill="#ff6f96" opacity=".35"/>`);
 }
 function closeEyes(a,mood){
   let o=`<g transform="translate(500 0)">${eyes(130,92,38,mood,a.type==='giraffe')}</g>`;
+  if(a.type==='dragon') o+=`<circle cx="480" cy="140" r="9" fill="${a.d}"/><circle cx="520" cy="140" r="9" fill="${a.d}"/>`;
   if(a.type==='pig') o+=`<ellipse cx="500" cy="122" rx="70" ry="46" fill="${a.d}"/><ellipse cx="476" cy="122" rx="12" ry="18" fill="#8a3b52"/><ellipse cx="524" cy="122" rx="12" ry="18" fill="#8a3b52"/>`;
   if(['rabbit','bear','lion','tiger','panda','dog','cat','monkey'].includes(a.type)) o+=`<path d="M470 128h60l-30 26z" fill="${['rabbit','tiger','cat'].includes(a.type)?'#ff7aa0':'#2a1d14'}"/>`;
   return o;
@@ -258,7 +332,7 @@ function toothSVG(t){
   if(t.gone) return `<g transform="${tr}"><ellipse cx="0" cy="6" rx="22" ry="12" fill="#b83a52"/></g>`;
   const m=t.h*.5;let o='';
   if(t.loose) o+=`<ellipse cx="0" cy="2" rx="${W/2+6}" ry="14" fill="#ff3b5c" opacity=".7"/>`;
-  o+=`<g class="${t.loose?'wob':''}"><path d="${toothPath(t)}" fill="${t.crown?'url(#gold)':'url(#tg)'}" stroke="${t.crown?'#c48f12':'#cdbf9e'}" stroke-width="3"/>`;
+  o+=`<g transform="rotate(${t.crook?15:0})"><g class="${t.loose?'wob':''}"><path d="${toothPath(t)}" fill="${t.crown?'url(#gold)':t.yellow?'url(#tgy)':'url(#tg)'}" stroke="${t.crown?'#c48f12':'#cdbf9e'}" stroke-width="3"/>`;
   if(!t.crown&&!t.broken) o+=`<path d="M${-W/2+12} 12V${t.h*.55}" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>`;
   if(t.crown) o+=`<path d="M${-W/2+12} 12V${t.h*.55}" stroke="#fff6c0" stroke-width="7" stroke-linecap="round"/>`;
   if(t.tartar) o+=`<path d="M${-W/2+2} 4H${W/2-2}V24Q${W/4} 34 8 26Q-8 36 ${-W/4} 26Q${-W/2+2} 34 ${-W/2+2} 22Z" fill="#e2b93b"/><circle cx="-14" cy="18" r="4" fill="#c99a20"/><circle cx="12" cy="20" r="3" fill="#c99a20"/>`;
@@ -267,16 +341,27 @@ function toothSVG(t){
   if(t.cav===2) o+=`<ellipse cx="0" cy="${m}" rx="18" ry="15" fill="#b9c4cc" stroke="#8a97a2" stroke-width="3"/>`;
   if(t.cav>=3) o+=`<ellipse cx="0" cy="${m}" rx="18" ry="15" fill="${t.cav===4?'#f1f7ff':'#e1eaf2'}" stroke="${t.cav===4?'#9fd6ff':'#c3d0db'}" stroke-width="3"/>`;
   if(t.crack) o+=`<path d="M-6 ${t.h*.5}l8 -10l-6 -8l6 -10" stroke="#c9bfa8" stroke-width="3" fill="none"/>`;
-  o+='</g>';
+  if(t.brace) o+=`<path d="M${-W/2-8} ${m}H${W/2+8}" stroke="#6f8296" stroke-width="5" stroke-linecap="round"/><rect x="-12" y="${m-11}" width="24" height="22" rx="4" fill="#dfe7ee" stroke="#6f8296" stroke-width="3"/>`;
+  o+='</g></g>';
   if(t.numb) o+=`<g opacity=".9">${[-28,0,28].map(dx=>`<circle cx="${dx}" cy="-2" r="6" fill="#8fdcff"/>`).join('')}</g>`;
   return `<g transform="${tr}">${o}</g>`;
 }
+const FOOD={bone:{name:'kost'},fish:{name:'rybí kost'},candy:{name:'bonbon'},carrot:{name:'kousek mrkve'}};
+function food(f){
+  const {x,y,kind}=f;
+  if(kind==='fish') return `<g transform="translate(${x} ${y}) rotate(62)"><path d="M-36 0H30" stroke="#f2ead8" stroke-width="6" stroke-linecap="round"/>${[-24,-12,0,12].map(v=>`<path d="M${v} -14L${v+6} 0L${v} 14" stroke="#f2ead8" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}<path d="M30 0L46 -14L46 14Z" fill="#f2ead8"/><path d="M-36 0L-48 -10M-36 0L-48 10" stroke="#f2ead8" stroke-width="5" stroke-linecap="round"/></g>`;
+  if(kind==='candy') return `<g transform="translate(${x} ${y}) rotate(20)"><path d="M-22 0L-42 -16V16Z" fill="#ff8fc8"/><path d="M22 0L42 -16V16Z" fill="#ff8fc8"/><ellipse rx="24" ry="17" fill="#ff5d8f"/><path d="M-10 -15L-2 15M6 -15L14 13" stroke="#fff" stroke-width="5"/></g>`;
+  if(kind==='carrot') return `<g transform="translate(${x} ${y}) rotate(70)"><path d="M-30 -10L30 0L-30 10Z" fill="#ff8a1e" stroke="#d96500" stroke-width="2" stroke-linejoin="round"/><path d="M-12 -6L-8 4M4 -3L6 3" stroke="#d96500" stroke-width="2"/><path d="M-30 -4L-46 -16M-30 0L-48 0M-30 4L-46 16" stroke="#3fae5a" stroke-width="6" stroke-linecap="round"/></g>`;
+  return bone(x,y);
+}
+const afta=f=>`<g transform="translate(${f.x} ${f.y})"><ellipse rx="26" ry="19" fill="#ff3b5c" opacity=".55"/><ellipse rx="15" ry="11" fill="#fff7e2"/></g>`;
 const bone=(x,y)=>`<g transform="translate(${x} ${y}) rotate(62)"><rect x="-34" y="-7" width="68" height="14" rx="6" fill="#f6ecd2" stroke="#c4b182" stroke-width="3"/>${[[-34,-8],[-34,8],[34,-8],[34,8]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="10" fill="#f6ecd2" stroke="#c4b182" stroke-width="3"/>`).join('')}<rect x="-34" y="-6" width="68" height="12" fill="#f6ecd2"/></g>`;
 
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
 const scene=$('scene'),sayEl=$('say'),tray=$('tray'),held=$('held');
-let G={cured:[],n:0}, A=null, C=null, step=0, mood='sad', phase='idle', sound=true;
+const DEF={cured:[],n:0,stars:0,owned:[],chair:'tyrkysove',coat:'bily',mode:'easy',queue:[]};
+let G={...DEF,owned:[],cured:[],queue:[]}, A=null, C=null, step=0, mood='sad', phase='idle', sound=true;
 const rnd=n=>Math.floor(Math.random()*n), pick=arr=>arr[rnd(arr.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -329,21 +414,21 @@ $('fs').addEventListener('click',async()=>{
 });
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,fsIcon));
 /* ---------- case generation ---------- */
-const COMPLAINT={cavity:'Bolí mě zoubek!',bone:'Něco se mi zaseklo mezi zuby!',loose:'Viklá se mi zub!',broken:'Mám ulomený zub!',dirty:'Mám špinavé zuby.',tartar:'Mám na zubech zubní kámen.'};
+const COMPLAINT={crooked:'Mám křivý zub.',yellow:'Mám žluté zuby.',afta:'Pálí mě afta v puse.',cavity:'Bolí mě zoubek!',bone:'Něco se mi zaseklo mezi zuby!',loose:'Viklá se mi zub!',broken:'Mám ulomený zub!',dirty:'Mám špinavé zuby.',tartar:'Mám na zubech zubní kámen.'};
 function makeCase(a,level){
   const teeth=[];
   for(const row of ['u','l'])XS.forEach((x,i)=>{
     const big=a.type==='rabbit'&&row==='u'&&(i===2||i===3);
     teeth.push({row,i,x,gy:row==='u'?edge(a,x,-1)+22:edge(a,x,1)-22,h:big?H*1.35:H,shape:['croc','lion','tiger'].includes(a.type)?'pointy':'round'});
   });
-  const k=level<2?2:level<5?3:4;
-  const kinds=shuffle(['cavity','bone','loose','broken','dirty','tartar','cavity']).filter((v,i,s)=>s.indexOf(v)===i||v==='cavity').slice(0,k);
+  const k=Math.min(5,(level<2?2:level<5?3:4)+(G.mode==='hard'?1:0));
+  const kinds=shuffle(['cavity','bone','loose','broken','dirty','tartar','crooked','yellow','afta','cavity']).filter((v,i,s)=>s.indexOf(v)===i||v==='cavity').slice(0,k);
   if(level===0&&!kinds.includes('cavity'))kinds[0]='cavity';
   const free=shuffle(teeth.map((_,i)=>i)).filter(i=>!(a.type==='rabbit'&&teeth[i].h>H));
   const take=()=>teeth[free.pop()];
   const center=(t)=>({x:t.x,y:t.gy+(t.row==='u'?1:-1)*t.h/2});
   const steps=[{tool:'zrcatko',x:500,y:400,r:110,msg:'Nejdřív se podívej zrcátkem do pusy.'}];
-  const bones=[];
+  const bones=[],aftas=[];
   for(const kind of kinds){
     if(kind==='dirty'){for(const t of [take(),take()]){t.dirty=1;steps.push({tool:'kartacek',...center(t),msg:'Vyčisti špinavý zoubek kartáčkem.',fx:'#ffffff',done:()=>{t.dirty=0}})}}
     if(kind==='tartar'){const t=take();t.tartar=1;steps.push({tool:'skrabka',x:t.x,y:t.gy+(t.row==='u'?18:-18),msg:'Seškrábni žlutý zubní kámen škrabkou.',fx:'#e2b93b',done:()=>{t.tartar=0}})}
@@ -356,11 +441,15 @@ function makeCase(a,level){
       steps.push({tool:'injekce',x:t.x,y:t.gy+(t.row==='u'?-4:4),msg:'Dej do dásně injekci, ať to nebolí.',done:()=>{t.numb=1}},
         {tool:'kleste',...center(t),msg:'Vytáhni viklavý zub kleštěmi.',done:()=>{t.gone=1;t.numb=0;flyTooth(t)}});}
     if(kind==='broken'){const t=take();t.broken=1;steps.push({tool:'korunka',...center(t),msg:'Nasaď na ulomený zub zlatou korunku.',fx:'#f4c430',done:()=>{t.crown=1}})}
-    if(kind==='bone'){const row=pick(['u','l']),i=rnd(5),x=(XS[i]+XS[i+1])/2,b={x,y:edge(a,x,row==='u'?-1:1)+(row==='u'?70:-70),on:1};bones.push(b);
-      steps.push({tool:'pinzeta',x:b.x,y:b.y,msg:'Vytáhni zaseknutou kost pinzetou.',done:()=>{b.on=0;flyBone(b)}});}
+    if(kind==='bone'){const row=pick(['u','l']),i=rnd(5),x=(XS[i]+XS[i+1])/2,fk=a.type==='cat'?'fish':a.type==='monkey'?'candy':a.type==='rabbit'?'carrot':a.type==='dog'?'bone':pick(['bone','fish','candy']),b={x,y:edge(a,x,row==='u'?-1:1)+(row==='u'?70:-70),on:1,kind:fk};bones.push(b);
+      steps.push({tool:'pinzeta',x:b.x,y:b.y,msg:`Vytáhni zaseknutou ${FOOD[fk].name} pinzetou.`,done:()=>{b.on=0;flyBone(b)}});}
+    if(kind==='crooked'){const t=take();t.crook=1;steps.push({tool:'rovnatka',...center(t),msg:'Nasaď na křivý zub rovnátka.',fx:'#d6e0e8',done:()=>{t.crook=0;t.brace=1}})}
+    if(kind==='yellow'){const row=pick(['u','l']),ts=teeth.filter(t=>t.row===row&&t.i>0&&t.i<5);ts.forEach(t=>t.yellow=1);const cy=(center(ts[1]).y+center(ts[2]).y)/2;
+      steps.push({tool:'beleni',x:500,y:cy,r:80,msg:'Vyběl žluté zuby bělicím perem.',fx:'#ffffff',done:()=>{ts.forEach(t=>{t.yellow=0;stars(t.x,center(t).y,4)})}})}
+    if(kind==='afta'){const f={x:410+rnd(180),y:515+rnd(25),on:1};aftas.push(f);steps.push({tool:'dezinfekce',x:f.x,y:f.y,msg:'Potři bolavou aftu dezinfekcí.',fx:'#ff8fc8',done:()=>{f.on=0}})}
   }
   steps.push({tool:'voda',x:500,y:400,r:110,msg:'Nakonec vypláchni pusu vodou.',fx:'#43a6ff'});
-  return {teeth,steps,bones,complaint:COMPLAINT[kinds.find(k=>k!=='dirty'&&k!=='tartar')||kinds[0]]};
+  return {teeth,steps,bones,aftas,complaint:COMPLAINT[kinds.find(k=>k!=='dirty'&&k!=='tartar')||kinds[0]]};
 }
 
 /* ---------- mouth rendering ---------- */
@@ -376,7 +465,7 @@ function drawMouth(){
   drawTeeth();drawTarget();
 }
 function drawTeeth(){
-  $('teeth').innerHTML=C.teeth.map(toothSVG).join('')+C.bones.filter(b=>b.on).map(b=>bone(b.x,b.y)).join('');
+  $('teeth').innerHTML=C.teeth.map(toothSVG).join('')+C.bones.filter(b=>b.on).map(food).join('')+C.aftas.filter(f=>f.on).map(afta).join('');
 }
 function drawTarget(){
   const s=C.steps[step],g=$('target');if(!g)return;
@@ -394,20 +483,31 @@ function stars(x,y,n=8){
 }
 function confetti(){const fx=$('fx');if(!fx)return;for(let i=0;i<70;i++){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',rnd(1000));r.setAttribute('y',-30-rnd(200));r.setAttribute('width',10+rnd(8));r.setAttribute('height',16+rnd(10));r.setAttribute('rx',3);r.setAttribute('fill',pick(['#ffd43b','#ff5d8f','#5fd0ff','#2fe08a','#a17bff','#ff9f43']));r.setAttribute('class','conf');r.style.setProperty('--r',(rnd(720)-360)+'deg');r.style.setProperty('--dx',(rnd(160)-80)+'px');r.style.animationDuration=(1.8+Math.random()*1.4)+'s';fx.appendChild(r);setTimeout(()=>r.remove(),3400)}}
 function flyTooth(t){const fx=$('fx');const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<g transform="translate(${t.x} ${t.gy+(t.row==='u'?0:-t.h)})"><path d="${toothPath({...t,broken:0})}" fill="#fffdf4" stroke="#d8cfb8" stroke-width="3"/></g>`;g.setAttribute('class','fly');fx.appendChild(g);setTimeout(()=>g.remove(),1100)}
-function flyBone(b){const fx=$('fx');const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=bone(b.x,b.y);g.setAttribute('class','fly');fx.appendChild(g);setTimeout(()=>g.remove(),1100)}
+function flyBone(b){const fx=$('fx');const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=food(b);g.setAttribute('class','fly');fx.appendChild(g);setTimeout(()=>g.remove(),1100)}
 
 /* ---------- steps ---------- */
-let stepResolve=null, progress=0, idle=0, warned=false, wrongT=0;
+let stepResolve=null, progress=0, idle=0, warned=false, wrongT=0, face='sad', baseFace='sad';
+const QM='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1aa39a"/><text x="12" y="18" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="17" font-weight="800" fill="#fff">?</text></svg>';
+const hard=()=>G.mode==='hard';
+const stepIcon=s=>hard()?QM:icon(s.tool);
+const hintTool=id=>{const b=document.querySelector(`.tool[data-t="${id}"]`);b&&b.classList.add('hint')};
+function setFace(m){if(face===m||phase!=='mouth'&&phase!=='done')return;face=m;const f=$('face');if(f)f.innerHTML=closeEyes(A,m)}
+const CHEERS=['Juchů!','Děkuju!','To nebolelo!','Hurá!','Super!','Paráda!'];
+function cheer(){const fx=$('fx');if(!fx)return;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pop');
+  g.innerHTML=`<path d="M700 24H950Q970 24 970 44V94Q970 114 950 114H760L700 150L724 114H720Q700 114 700 94V44Q700 24 720 24Z" fill="#fff" stroke="#123a44" stroke-width="4" opacity=".96"/><text x="835" y="82" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="40" fill="#123a44"></text>`;
+  g.querySelector('text').textContent=pick(CHEERS);fx.appendChild(g);setTimeout(()=>g.remove(),1100)}
 function showStep(){
   const s=C.steps[step];progress=0;idle=0;
   document.querySelectorAll('.tool').forEach(b=>b.classList.remove('hint'));
   if(!s){stepResolve&&stepResolve();return}
-  drawTarget();say(s.msg,icon(s.tool));
+  drawTarget();say(s.msg,stepIcon(s));
+  if(!hard())hintTool(s.tool);
 }
 function completeStep(){
   const s=C.steps[step];stopLoop();sfx.ok();
   if(s.done)s.done();
   drawTeeth();stars(s.x,s.y,10);
+  baseFace='ok';if(step<C.steps.length-1){setFace('happy');cheer();setTimeout(()=>{if(phase==='mouth')setFace(baseFace)},1000)}
   if(s.tool==='voda')for(let i=0;i<5;i++)puff(250+i*125,400,'#43a6ff',8,90);
   step++;setTimeout(showStep,350);drawTarget();
 }
@@ -447,16 +547,18 @@ function tick(now){
         startLoop(T[s.tool].loop);
         fxT+=dt;if(fxT>.12){fxT=0;if(s.fx)puff(s.x,s.y,s.fx,3,50);if(s.tool==='kleste'||s.tool==='pinzeta')puff(s.x,s.y,'#ffffff',1,30)}
         const ring=$('ring'),cir=2*Math.PI*((s.r||52)+12);ring&&ring.setAttribute('stroke-dasharray',`${Math.min(1,progress)*cir} 999`);
+        if(['vrtacka','injekce','kleste','skrabka'].includes(s.tool))setFace('squint');
         if(progress>=1){held.classList.remove('busy');completeStep()}
       }else if(inside&&drag.id!==s.tool){
         stopLoop();wrongT+=dt;
         if(wrongT>.3&&!warned){warned=true;sfx.no();
-          say(`Tohle je ${T[drag.id].name.toLowerCase()}. Teď potřebuješ: ${T[s.tool].name.toLowerCase()}.`,icon(s.tool),{warn:true});
-          document.querySelector(`.tool[data-t="${s.tool}"]`).classList.add('hint');
-          const st=step;setTimeout(()=>{if(st===step&&phase==='mouth')say(s.msg,icon(s.tool),{talk:false})},2600);}
+          if(hard())say(`Tohle je ${T[drag.id].name.toLowerCase()}. To se sem nehodí, zkus jiný nástroj.`,QM,{warn:true});
+          else{say(`Tohle je ${T[drag.id].name.toLowerCase()}. Teď potřebuješ: ${T[s.tool].name.toLowerCase()}.`,icon(s.tool),{warn:true});hintTool(s.tool)}
+          const st=step;setTimeout(()=>{if(st===step&&phase==='mouth')say(s.msg,stepIcon(s),{talk:false})},2600);}
       }else{stopLoop();wrongT=0}
+      if(!busy&&face==='squint')setFace(baseFace);
       held.classList.toggle('busy',busy&&['vrtacka','kartacek','skrabka','voda'].includes(s.tool));
-    }else{idle+=dt;if(idle>7&&idle-dt<=7){document.querySelector(`.tool[data-t="${s.tool}"]`).classList.add('hint');say(s.msg,icon(s.tool))}}
+    }else{if(face==='squint')setFace(baseFace);idle+=dt;if(idle>8&&idle-dt<=8){if(!hard())hintTool(s.tool);say(s.msg,stepIcon(s))}}
   }
   requestAnimationFrame(tick);
 }
@@ -466,16 +568,36 @@ requestAnimationFrame(tick);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const tween=(dur,fn)=>new Promise(r=>{const s=performance.now();const f=now=>{const t=Math.min(1,(now-s)/dur);fn(t);t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
 function setPat(x,y,walk,m,flip){const p=$('pat');if(!p)return;const fy=y>470?560:392;p.innerHTML=`<defs>${defs(A)}</defs><ellipse cx="${x}" cy="${fy+2}" rx="${100-(fy-y)*.4}" ry="14" fill="#123a44" opacity=".18"/><g transform="translate(${x} ${y}) scale(${flip?-.9:.9} .9)" filter="url(#ol)">${body(A,m,walk)}</g>`}
-async function fade(fn){scene.classList.add('fade');await wait(350);fn();$('stage').style.background=phase==='mouth'?A.c:'#bfe9e2';scene.classList.remove('fade');await wait(300)}
+async function fade(fn){scene.classList.add('fade');await wait(350);fn();$('stage').style.background=phase==='mouth'?A.c:phase==='wait'?'#ffe2a8':'#bfe9e2';scene.classList.remove('fade');await wait(300)}
 function stickers(){
   const el=$('stickers'),list=G.cured.slice(-8);
   el.innerHTML=list.map(id=>mini(ANIMALS.find(a=>a.id===id))).join('')+(G.cured.length?`<span class="count">${G.cured.length}</span>`:'');
 }
-function save(){try{window.claude?.hot?.snapshot?.(()=>G)}catch(e){}}
+function save(){try{localStorage.setItem('zvireci-zubar',JSON.stringify(G))}catch(e){}try{window.claude?.hot?.snapshot?.(()=>G)}catch(e){}}
+const pool=()=>ANIMALS.filter(a=>!a.cost||G.owned.includes(a.id));
+function newcomer(exclude){const p=pool().filter(a=>!G.queue.includes(a.id)&&a.id!==exclude);const fresh=p.filter(a=>!G.cured.slice(-6).includes(a.id));return pick(fresh.length?fresh:p).id}
+function fixQueue(){G.queue=(G.queue||[]).filter(id=>byId(id)&&pool().includes(byId(id))).filter((v,i,q)=>q.indexOf(v)===i).slice(0,3);
+  if(!G.cured.length&&!G.queue.length)G.queue=['hroch','zirafa','zajic'];while(G.queue.length<3)G.queue.push(newcomer())}
+function chairColors(){const c=(CHAIRS.find(x=>x.id===G.chair)||CHAIRS[0]).c;$('chs0').setAttribute('stop-color',c[0]);$('chs1').setAttribute('stop-color',c[1])}
+function showStars(b){$('starN').textContent=G.stars;$('bal').textContent=G.stars;const btn=$('shopBtn');
+  const cheapest=[...CHAIRS,...COATS,...ANIMALS.filter(a=>a.cost)].filter(x=>x.cost&&!G.owned.includes(x.id)).map(x=>x.cost);btn.classList.toggle('ready',cheapest.some(c=>c<=G.stars));
+  if(b){btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump')}}
+let pickResolve=null;
+scene.addEventListener('click',e=>{if(phase!=='wait'||!pickResolve)return;const g=e.target.closest('[data-q]');if(!g)return;sfx.pop();const r=pickResolve;pickResolve=null;r(+g.dataset.q)});
+async function waitingRoom(fresh){
+  phase='wait';fixQueue();
+  await fade(()=>{scene.innerHTML=waitRoom();drawQueue(fresh)});
+  if(fresh!=null)sfx.pop();
+  say('Čekárna. Koho vezmeš první? Klepni na zvířátko.',STAR);
+  const idx=await new Promise(r=>pickResolve=r);
+  A=byId(G.queue[idx]);
+  await patient();
+  G.queue[idx]=newcomer(A.id);save();
+  waitingRoom(idx);
+}
 
 async function patient(){
-  A=G.n<ANIMALS.length?ANIMALS[G.n]:pick(ANIMALS);
-  C=makeCase(A,G.n);step=0;mood='sad';phase='room';
+  C=makeCase(A,G.n);step=0;mood='sad';face='sad';baseFace='sad';phase='room';
   await fade(()=>{scene.innerHTML=room();setPat(-220,560,true,'sad')});
   say(`Přichází ${A.name.toLowerCase()}.`,mini(A));
   let lastStep=0;
@@ -488,10 +610,11 @@ async function patient(){
   await fade(drawMouth);
   await new Promise(r=>{stepResolve=r;showStep()});
   stepResolve=null;phase='done';
-  mood='happy';$('face').innerHTML=closeEyes(A,'happy');$('target').innerHTML='';
+  mood='happy';face='happy';$('face').innerHTML=closeEyes(A,'happy');$('target').innerHTML='';
   sfx.fan();for(let i=0;i<6;i++)setTimeout(()=>stars(150+rnd(700),150+rnd(400),12),i*200);confetti();
-  say(`Hotovo! ${A.name} má zase krásné zoubky. Děkuju!`,mini(A));
-  G.cured.push(A.id);G.n++;stickers();save();
+  const earn=hard()?5:3;G.stars+=earn;
+  say(`Hotovo! ${A.name} má zase krásné zoubky. Dostáváš ${earn===5?'5 hvězdiček':'3 hvězdičky'}!`,mini(A));
+  G.cured.push(A.id);G.cured=G.cured.slice(-60);G.n++;stickers();showStars(true);save();
   await wait(3000);
   phase='room';
   await fade(()=>{scene.innerHTML=room();setPat(560,390,false,'happy')});
@@ -499,16 +622,50 @@ async function patient(){
   await tween(500,t=>setPat(560+t*80,390+t*170-Math.sin(t*Math.PI)*80,false,'happy'));
   await tween(1800,t=>setPat(640+t*560,560-Math.abs(Math.sin(t*16))*8,true,'happy'));
   say('Další pacient, prosím!','');
-  await wait(800);
-  patient();
+  await wait(700);
 }
+
+/* ---------- rewards ---------- */
+function shopItem(kind,x,prev,status){return `<button class="item ${status==='sel'?'sel':''} ${status==='poor'?'poor':''}" data-k="${kind}" data-id="${x.id}">${prev}<span>${x.name}</span><span class="pr">${status==='sel'?'Vybráno':status==='own'?'Vybrat':status==='q'?'V čekárně':STAR+x.cost}</span></button>`}
+function renderShop(){
+  const st=(x,cur)=>cur===x.id?'sel':(!x.cost||G.owned.includes(x.id))?'own':G.stars>=x.cost?'buy':'poor';
+  $('shopBody').innerHTML=
+   '<h3>Obtížnost</h3><div class="items">'+[{id:'easy',name:'Lehká hra'},{id:'hard',name:'Těžká hra'}].map(m=>shopItem('mode',m,m.id==='easy'?icon('kartacek').replace('<svg','<svg class="m"'):QM.replace('<svg','<svg class="m"'),G.mode===m.id?'sel':'own')).join('')+'</div>'+
+   '<h3>Barva křesla</h3><div class="items">'+CHAIRS.map(c=>shopItem('chair',c,`<span class="sw" style="background:linear-gradient(${c.c[0]},${c.c[1]})"></span>`,st(c,G.chair))).join('')+'</div>'+
+   '<h3>Plášť zubaře</h3><div class="items">'+COATS.map(c=>shopItem('coat',c,`<svg class="m" viewBox="-60 -300 140 300">${doctor(c.c)}</svg>`,st(c,G.coat))).join('')+'</div>'+
+   '<h3>Nová zvířátka</h3><div class="items">'+ANIMALS.filter(a=>a.cost).map(a=>shopItem('animal',a,mini(a).replace('<svg','<svg class="m"'),G.owned.includes(a.id)?'q':st(a,''))).join('')+'</div>';
+  showStars();
+}
+function openShop(){$('shopMsg').textContent='Za vyléčená zvířátka dostáváš hvězdičky. Vyměň je za odměny!';renderShop();$('shop').hidden=false}
+$('shopBtn').addEventListener('click',()=>{audio();openShop()});
+$('shopX').addEventListener('click',()=>{$('shop').hidden=true});
+$('shopBody').addEventListener('click',e=>{
+  const b=e.target.closest('.item');if(!b)return;const k=b.dataset.k,id=b.dataset.id;
+  if(k==='mode'){G.mode=id;save();renderShop();sfx.pick();return}
+  const list=k==='chair'?CHAIRS:k==='coat'?COATS:ANIMALS,x=list.find(i=>i.id===id);
+  if(x.cost&&!G.owned.includes(id)){
+    if(G.stars<x.cost){sfx.no();$('shopMsg').textContent=`Na tohle potřebuješ ještě ${x.cost-G.stars} ${x.cost-G.stars===1?'hvězdičku':x.cost-G.stars<5?'hvězdičky':'hvězdiček'}.`;return}
+    G.stars-=x.cost;G.owned.push(id);sfx.fan();$('shopMsg').textContent=k==='animal'?`${x.name} už čeká v čekárně!`:`Máš novou odměnu: ${x.name.toLowerCase()}!`;
+    if(k==='animal'){G.queue[2]=id;if(phase==='wait')drawQueue(2)}
+  }else sfx.pick();
+  if(k==='chair'){G.chair=id;chairColors()}
+  if(k==='coat')G.coat=id;
+  save();renderShop();
+});
 
 /* ---------- boot ---------- */
 sndIcon();fsIcon();
 $('hero').innerHTML=`<defs>${defs(ANIMALS[0])}</defs><g filter="url(#ol)">${head(ANIMALS[0],'happy')}</g>`+`<g transform="translate(46 -14) rotate(20) scale(.6)"><g transform="translate(-50 -50)">${icon('kartacek').replace('<svg viewBox="0 0 100 100">','<svg width="100" height="100" viewBox="0 0 100 100">')}</g></g>`;
-function start(d){if(d&&Array.isArray(d.cured)){G={cured:d.cured.filter(id=>ANIMALS.some(a=>a.id===id)),n:d.n|0};stickers()}}
+function start(d){
+  let src=d&&Array.isArray(d.cured)?d:null;
+  if(!src){try{src=JSON.parse(localStorage.getItem('zvireci-zubar')||'null')}catch(e){}}
+  if(src&&typeof src==='object'){const ok=id=>typeof id==='string';
+    G={...DEF,...src,cured:(src.cured||[]).filter(id=>byId(id)),owned:(src.owned||[]).filter(ok),queue:(src.queue||[]).filter(ok),n:src.n|0,stars:Math.max(0,src.stars|0),mode:src.mode==='hard'?'hard':'easy'}}
+  stickers();chairColors();showStars();
+  document.querySelectorAll('.go').forEach(b=>b.classList.toggle('sel',b.dataset.m===G.mode));
+}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-$('go').addEventListener('click',()=>{audio();findVoice();$('start').style.display='none';speak('Vítej v ordinaci!');patient()});
+document.querySelectorAll('.go').forEach(b=>b.addEventListener('click',()=>{G.mode=b.dataset.m;save();audio();findVoice();$('start').style.display='none';speak('Vítej v ordinaci!');waitingRoom()}));
 }
 </script>
 </body>
