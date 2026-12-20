@@ -98,6 +98,12 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .pop{animation:popin .45s cubic-bezier(.3,1.8,.5,1);transform-box:fill-box;transform-origin:center}
 @keyframes popin{from{transform:scale(0)}}
 @media(max-height:560px){#say{min-height:48px}#say .ic{width:40px;height:40px}#say .ic svg{width:34px;height:34px}.tool svg{width:40px;height:40px}.tool span{display:none}#tray{grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}header h1{font-size:20px}}
+#gifts{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 10px;z-index:2}
+#gifts[hidden]{display:none}
+#gifts button{background:#fff;border:4px solid var(--sun);border-radius:20px;padding:6px 14px 4px;font:800 18px "Baloo 2",sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;cursor:pointer;box-shadow:0 5px 0 #c9a000;min-width:112px;animation:popin .45s cubic-bezier(.3,1.8,.5,1) backwards}
+#gifts button:nth-child(2){animation-delay:.1s}#gifts button:nth-child(3){animation-delay:.2s}
+#gifts button:active{transform:translateY(4px);box-shadow:0 1px 0 #c9a000}
+#gifts svg{width:64px;height:64px}
 @media(prefers-reduced-motion:reduce){.wob,.pulse,.spin,.blink,.tool.hint{animation:none}}
 </style>
 </head>
@@ -111,7 +117,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <button id="snd" aria-label="Zvuk zapnout nebo vypnout"></button>
   </header>
   <div id="say" aria-live="polite"><div class="ic"></div><div class="tx">Vítej v ordinaci!</div></div>
-  <div id="stage"><svg id="scene" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div id="stage"><svg id="scene" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"></svg><div id="gifts" hidden></div></div>
   <div id="tray"></div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -236,15 +242,25 @@ function head(a,mood){
   case 'pig': return `<path d="M-50 -30L-46 -70L-18 -48Z" fill="${d}"/><path d="M50 -30L46 -70L18 -48Z" fill="${d}"/><circle cx="0" cy="0" r="56" fill="${c}"/><ellipse cx="0" cy="14" rx="24" ry="17" fill="${d}"/><ellipse cx="-8" cy="14" rx="4" ry="6" fill="#8a3b52"/><ellipse cx="8" cy="14" rx="4" ry="6" fill="#8a3b52"/>${blush(36,12,10)}${eyes(22,-18,10,mood)}${mouth(38,13,mood)}`;
   }
 }
+const BCOL=['#ff5d8f','#5fd0ff','#ffd43b','#7ee081','#b28dff','#ff9f43'];
+function giftAt(g,x,y){
+  if(!g)return '';
+  if(g.kind==='balonek')return `<g class="bob"><path d="M${x} ${y}Q${x+24} ${y-60} ${x+10} ${y-122}" stroke="#fff" stroke-width="3" fill="none"/><path d="M${x+4} ${y-116}l6 -8l6 8z" fill="${g.col}"/><ellipse cx="${x+10}" cy="${y-164}" rx="38" ry="46" fill="${g.col}"/><ellipse cx="${x-4}" cy="${y-182}" rx="9" ry="15" fill="#fff" opacity=".55"/></g>`;
+  if(g.kind==='kartacek')return `<g transform="translate(${x-36} ${y-66}) scale(.7)">${icon('kartacek').replace('<svg viewBox="0 0 100 100">','<svg width="100" height="100" viewBox="0 0 100 100">')}</g>`;
+  return '';
+}
+const stickerSVG=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="24" fill="#fff" stroke="#ff5d8f" stroke-width="3"/><path d="M0 -16l4.6 9.6 10.6 1.4-7.7 7.4 1.9 10.4L0 7.8l-9.4 5 1.9-10.4-7.7-7.4 10.6-1.4z" fill="#ffd43b" stroke="#e0a800" stroke-width="1.5" stroke-linejoin="round"/></g>`;
+let GIFT=null;
 function body(a,mood,walk){
   let {c,d,l,type}=a, cls=walk?'walk':'';c=`url(#ag-${a.id})`;l=`url(#al-${a.id})`;
-  if(type==='croc') return `<g class="${cls}"><path d="M-70 -40Q-160 -40 -190 -10Q-140 -20 -70 -20Z" fill="${c}"/><rect class="legA" x="-60" y="-30" width="20" height="30" rx="8" fill="${d}"/><rect class="legB" x="20" y="-30" width="20" height="30" rx="8" fill="${d}"/><ellipse cx="-10" cy="-42" rx="90" ry="30" fill="${c}"/><path d="M-70 -66l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10" fill="${d}"/><g transform="translate(110 -54) scale(.75)">${head(a,mood)}</g></g>`;
+  if(type==='croc') return `<g class="${cls}"><path d="M-70 -40Q-160 -40 -190 -10Q-140 -20 -70 -20Z" fill="${c}"/><rect class="legA" x="-60" y="-30" width="20" height="30" rx="8" fill="${d}"/><rect class="legB" x="20" y="-30" width="20" height="30" rx="8" fill="${d}"/><ellipse cx="-10" cy="-42" rx="90" ry="30" fill="${c}"/><path d="M-70 -66l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10l10 -10l10 10" fill="${d}"/><g transform="translate(110 -54) scale(.75)">${head(a,mood)}</g>${mood==='happy'?giftAt(GIFT,40,-70)+(GIFT&&GIFT.kind==='nalepka'?stickerSVG(-20,-44,.9):''):''}</g>`;
   const neck=type==='giraffe'?`<path d="M30 -100L50 -250L90 -250L80 -100Z" fill="${c}"/><path d="M50 -150q10 -8 16 2q-6 10 -16 -2zM60 -210q12 -4 14 8q-12 4 -14 -8zM55 -120q12 -2 12 10q-12 2 -12 -10z" fill="#c9852f"/>`:'';
   const hy=type==='giraffe'?-270:-150, hx=type==='giraffe'?70:78;
   const wings=type==='dragon'?`<path d="M-10 -130L-80 -230L-60 -170L-120 -190L-70 -130L-110 -120L-40 -100Z" fill="${d}"/>`:'';
-  const arm=mood==='happy'?`<g class="wave"><path d="M30 -110L52 -168" stroke="${c}" stroke-width="22" stroke-linecap="round"/><circle cx="54" cy="-172" r="15" fill="${l}"/></g>`:'';
+  const arm=mood==='happy'?`<g class="wave">${giftAt(GIFT,54,-172)}<path d="M30 -110L52 -168" stroke="${c}" stroke-width="22" stroke-linecap="round"/><circle cx="54" cy="-172" r="15" fill="${l}"/></g>`:'';
+  const stk=GIFT&&GIFT.kind==='nalepka'&&mood==='happy'?stickerSVG(-22,-92,1.1):'';
   const tail=type==='pig'?`<path d="M-84 -90q-14 -6 -10 -16q8 -4 6 6" stroke="${d}" stroke-width="4" fill="none"/>`:type==='rabbit'?`<circle cx="-84" cy="-86" r="16" fill="#fff"/>`:type==='lion'?`<path d="M-80 -90Q-120 -110 -118 -140" stroke="${c}" stroke-width="6" fill="none"/><circle cx="-118" cy="-142" r="10" fill="${d}"/>`:`<path d="M-80 -90q-20 0 -24 14" stroke="${d}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
-  return `<g class="${cls}">${wings}${tail}<rect class="legB" x="-62" y="-50" width="24" height="50" rx="10" fill="${d}"/><rect class="legA" x="34" y="-50" width="24" height="50" rx="10" fill="${d}"/>${neck}<ellipse cx="0" cy="-88" rx="${type==='rabbit'?70:86}" ry="${type==='rabbit'?56:60}" fill="${c}"/><ellipse cx="6" cy="-74" rx="54" ry="34" fill="${l}"/><rect class="legA" x="-40" y="-50" width="24" height="50" rx="10" fill="${c}"/><rect class="legB" x="12" y="-50" width="24" height="50" rx="10" fill="${c}"/><g transform="translate(${hx} ${hy}) scale(.82)">${head(a,mood)}</g>${arm}</g>`;
+  return `<g class="${cls}">${wings}${tail}<rect class="legB" x="-62" y="-50" width="24" height="50" rx="10" fill="${d}"/><rect class="legA" x="34" y="-50" width="24" height="50" rx="10" fill="${d}"/>${neck}<ellipse cx="0" cy="-88" rx="${type==='rabbit'?70:86}" ry="${type==='rabbit'?56:60}" fill="${c}"/><ellipse cx="6" cy="-74" rx="54" ry="34" fill="${l}"/><rect class="legA" x="-40" y="-50" width="24" height="50" rx="10" fill="${c}"/><rect class="legB" x="12" y="-50" width="24" height="50" rx="10" fill="${c}"/>${stk}<g transform="translate(${hx} ${hy}) scale(.82)">${head(a,mood)}</g>${arm}</g>`;
 }
 const mini=a=>`<svg viewBox="-100 -105 200 200"><defs>${defs(a)}</defs><g filter="url(#ol)">${head(a,'happy')}</g></svg>`;
 
@@ -597,7 +613,7 @@ async function waitingRoom(fresh){
 }
 
 async function patient(){
-  C=makeCase(A,G.n);step=0;mood='sad';face='sad';baseFace='sad';phase='room';
+  C=makeCase(A,G.n);step=0;mood='sad';GIFT=null;face='sad';baseFace='sad';phase='room';
   await fade(()=>{scene.innerHTML=room();setPat(-220,560,true,'sad')});
   say(`Přichází ${A.name.toLowerCase()}.`,mini(A));
   let lastStep=0;
@@ -618,7 +634,16 @@ async function patient(){
   await wait(3000);
   phase='room';
   await fade(()=>{scene.innerHTML=room();setPat(560,390,false,'happy')});
-  await wait(500);
+  const gifts=[{kind:'nalepka',name:'Nálepka',thx:'nálepku',ic:`<svg viewBox="-30 -30 60 60">${stickerSVG(0,0,1.1)}</svg>`},
+    {kind:'balonek',name:'Balónek',thx:'balónek',col:pick(BCOL)},
+    {kind:'kartacek',name:'Kartáček domů',thx:'kartáček',ic:icon('kartacek')}];
+  gifts[1].ic=`<svg viewBox="-45 -220 110 160">${giftAt(gifts[1],0,0).replace('class="bob"','')}</svg>`;
+  say('Zvířátko bylo moc statečné. Vyber mu dárek!',STAR);
+  const gb=$('gifts');gb.innerHTML=gifts.map((g,i)=>`<button data-g="${i}">${g.ic}<span>${g.name}</span></button>`).join('');gb.hidden=false;
+  const gi=await new Promise(r=>gb.onclick=e=>{const b=e.target.closest('button');if(b)r(+b.dataset.g)});
+  gb.hidden=true;gb.onclick=null;GIFT=gifts[gi];sfx.fan();setPat(560,390,false,'happy');
+  say(`Děkuju za ${GIFT.thx}! Ahoj!`,mini(A));
+  await wait(1800);
   await tween(500,t=>setPat(560+t*80,390+t*170-Math.sin(t*Math.PI)*80,false,'happy'));
   await tween(1800,t=>setPat(640+t*560,560-Math.abs(Math.sin(t*16))*8,true,'happy'));
   say('Další pacient, prosím!','');
